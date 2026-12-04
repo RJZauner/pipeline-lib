@@ -22,6 +22,7 @@ jobs:
     runs-on: ${{ inputs.ubuntu_version }}
     outputs:
       image: ${{ steps.ref.outputs.image }}@${{ steps.build.outputs.digest }}
+      digest: ${{ steps.build.outputs.digest }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
