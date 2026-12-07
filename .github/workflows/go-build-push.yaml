@@ -15,6 +15,13 @@ on:
       push_to_registry:
         type: boolean
         default: false
+      cache_from:
+        type: string
+        default: "type=gha"
+      cache_to:
+        type: string
+        default: "type=gha,mode=max"
+
 
 permissions:
   contents: read
@@ -66,8 +73,8 @@ jobs:
           push: ${{ inputs.push_to_registry }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: ${{ inputs.cache_from }}
+          cache-to: ${{ inputs.cache_to }}
           build-args: |
             VERSION=${{ github.ref_name }}
             COMMIT=${{ github.sha }}
