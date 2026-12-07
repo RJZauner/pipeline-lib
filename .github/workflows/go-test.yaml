@@ -6,9 +6,12 @@ on:
       go_version:
         type: string
         default: "1.27"
+      cover_mode:
+        type: string
+        default: "atomic"
       test_args:
         type: string
-        default: --race -covermode=atomic -coverprofile=coverage.out ./...
+        default: --race ./...
       ubuntu_version:
         type: string
         default: "ubuntu-26.04"
@@ -32,7 +35,7 @@ jobs:
           go_version: ${{ inputs.go_version }}
 
       - name: Go testing
-        run: go test ${{ inputs.test_args }}
+        run: go test -covermode=${{ inputs.cover_mode }} -coverprofile=${{ inputs.output_path }} ${{ inputs.test_args }}
 
       - name: Upload coverage
         uses: actions/upload-artifact@v7
