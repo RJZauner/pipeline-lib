@@ -12,6 +12,12 @@ on:
       ubuntu_version:
         type: string
         default: "ubuntu-26.04"
+      output_name:
+        type: string
+        default: "coverage"
+      output_path:
+        type: string
+        default: "coverage.out"
 
 permissions:
   contents: read
@@ -26,13 +32,11 @@ jobs:
           go_version: ${{ inputs.go_version }}
 
       - name: Go testing
-        env: 
-          TEST_ARGS: ${{ inputs.test_args }}
-        run: go test $TEST_ARGS
+        run: go test ${{ inputs.test_args }}
 
       - name: Upload coverage
         uses: actions/upload-artifact@v7
         with:
-          name: coverage
-          path: coverage.out
+          name: ${{ inputs.output_name }}
+          path: ${{ inputs.output_path }}
 
