@@ -6,9 +6,6 @@ on:
       ubuntu_version:
         type: string
         default: "ubuntu-26.04"
-      go_version: 
-        type: string
-        default: "1.27"
       go_version_file: 
         type: string
         default: "go.mod"
@@ -23,7 +20,7 @@ jobs:
       - name: Checkout repository and setup Go toolchain
         uses: RJZauner/pipeline-lib/.github/actions/go-setup@main
         with:
-          go_version: ${{ inputs.go_version }}
+          go_version: ${{ inputs.go_version_file }}
 
       - name: Go Vulnerability Check
         uses: golang/govulncheck-action@v1
