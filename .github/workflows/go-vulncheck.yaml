@@ -1,0 +1,30 @@
+name: Go Vulnerability Check
+
+on:
+  workflow_call:
+    inputs:
+      ubuntu_version:
+        type: string
+        default: "ubuntu-26.04"
+      go_version: 
+        type: string
+        default: "go.mod"
+      go_package:
+        type: string
+        default: "./..."
+
+jobs:
+  lint:
+    runs-on: ${{ inputs.ubuntu_version }}
+    steps:
+      - name: Checkout repository and setup Go toolchain
+        uses: RJZauner/pipeline-lib/.github/actions/go-setup@main
+        with:
+          go_version: ${{ inputs.go_version }}
+
+      - name: Go Vulnerability Check
+        uses: golang/govulncheck-action@v1
+        with:
+          go-version-file: ${{ inputs.go_version }}
+          go-package: ${{ inputs.go_package }}
+
