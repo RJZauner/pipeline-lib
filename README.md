@@ -114,3 +114,21 @@ Use the following as a guide for using the templates.
     # Default is set to "prod"
     build_target: "prod"
 ```
+
+### go-vulncheck.yaml
+
+```yaml
+- uses: RJZauner/pipeline-lib/.github/workflows/go-vulncheck.yaml@main
+  with:
+    # Runner image used to execute the workflow job.
+    # Default is set to "ubuntu-26.04"
+    ubuntu_version: "ubuntu-26.04"
+
+    # Path to the Go module or version file.
+    # Default is set to "go.mod"
+    go_version_file: "go.mod"
+
+    # Go package pattern targeted by the workflow.
+    # Default is set to "./..."
+    go_package: "./..."
+```
