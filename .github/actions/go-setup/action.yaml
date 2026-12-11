@@ -17,5 +17,5 @@ runs:
     - name: Setup Go toolchain
       uses: actions/setup-go@v7
       with:
-        go-version: ${{ inputs.go_version }}
+        go-version-file: ${{ inputs.go_version }}
         cache: ${{ inputs.cache }}
