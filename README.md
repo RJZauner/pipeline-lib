@@ -17,7 +17,7 @@ Use the following as a guide for using the templates.
 ### go-setup/action.yaml 
 
 ```yaml
-- uses: RJZauner/pipeline-lib/.github/actions/go-setup@main
+- uses: RJZauner/pipeline-lib/.github/actions/go-setup@v1.0.1
   with: 
     # Go version to install and configure.
     # Default is set to "1.27"
@@ -31,7 +31,7 @@ Use the following as a guide for using the templates.
 ### go-lint.yaml
 
 ```yaml
-- uses: RJZauner/pipeline-lib/.github/workflows/go-lint.yaml@main
+- uses: RJZauner/pipeline-lib/.github/workflows/go-lint.yaml@v1.0.1
   with: 
     # Go Version setup used for runner 
     # Default is set to "1.27"
@@ -50,7 +50,7 @@ Use the following as a guide for using the templates.
 ### go-test.yaml
 
 ```yaml
-- uses: RJZauner/pipeline-lib/.github/workflows/go-test.yaml@main
+- uses: RJZauner/pipeline-lib/.github/workflows/go-test.yaml@v1.0.1
   with:
     # Go version to set up for running tests.
     # Default is set to "1.27"
@@ -80,7 +80,7 @@ Use the following as a guide for using the templates.
 ### go-build-push.yaml
 
 ```yaml
-- uses: RJZauner/pipeline-lib/.github/workflows/go-build-push.yaml@main
+- uses: RJZauner/pipeline-lib/.github/workflows/go-build-push.yaml@v1.0.1
   with:
     # Runner image used to execute the build job.
     # Default is set to "ubuntu-26.04"
@@ -118,7 +118,7 @@ Use the following as a guide for using the templates.
 ### go-vulncheck.yaml
 
 ```yaml
-- uses: RJZauner/pipeline-lib/.github/workflows/go-vulncheck.yaml@main
+- uses: RJZauner/pipeline-lib/.github/workflows/go-vulncheck.yaml@v1.0.1
   with:
     # Runner image used to execute the workflow job.
     # Default is set to "ubuntu-26.04"
