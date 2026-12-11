@@ -1,7 +1,7 @@
 name: Go checkout & setup
 
 inputs:
-  go_version:
+  go_version_file:
     required: false
     default: "go.mod"
   cache:
@@ -17,5 +17,5 @@ runs:
     - name: Setup Go toolchain
       uses: actions/setup-go@v7
       with:
-        go-version-file: ${{ inputs.go_version }}
+        go-version-file: ${{ inputs.go_version_file }}
         cache: ${{ inputs.cache }}
